@@ -3,166 +3,312 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#090817">
-<title>iPhone 3.0 | Dark Neon</title>
+<title>iPhone 4.0 Dark Neon</title>
 <style>
 *{box-sizing:border-box}
+:root{--accent:#a78bfa}
 body{
- margin:0;min-height:100vh;color:white;
- font-family:Arial,sans-serif;
- background:radial-gradient(ellipse at 50% 25%,#29205b 0%,#111027 45%,#05050d 100%);
+ margin:0;background:#05050c;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  overflow:hidden
 }
-.phone{height:100dvh;max-width:440px;margin:auto;position:relative;overflow:hidden;padding:15px 20px}
-.status{height:28px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+.phone{
+ height:100dvh;max-width:440px;margin:auto;position:relative;
+ overflow:hidden;background:linear-gradient(145deg,#17112f,#090817 65%,#24134a);
+ transition:background .3s
+}
+.wallpaper{
+ position:absolute;inset:0;z-index:0;
+ background:radial-gradient(ellipse at 50% 30%,#6140a0 0%,#211744 40%,#090817 85%);
+ transition:background .3s
+}
+.status{
+ position:absolute;top:0;left:0;right:0;height:42px;
+ padding:12px 23px;display:flex;justify-content:space-between;
+ font-size:13px;font-weight:700;z-index:5
+}
 .island{
- position:absolute;top:10px;left:50%;transform:translateX(-50%);
- width:118px;height:34px;background:#000;border-radius:30px;
- border:1px solid #292735;z-index:5;transition:.3s
+ position:absolute;z-index:8;top:9px;left:50%;
+ transform:translateX(-50%);width:116px;height:33px;
+ border-radius:30px;background:#000;border:1px solid #292735;
+ transition:.3s;cursor:pointer
 }
-.island.active{width:220px;height:65px}
-.lock{text-align:center;margin-top:55px}
-.date{font-size:17px;color:#c5c0e8}
-.clock{font-size:76px;font-weight:200;letter-spacing:-4px;margin:5px}
+.island.active{width:230px;height:70px}
+.islandText{display:none;text-align:center;padding:24px 8px;font-size:12px}
+.island.active .islandText{display:block}
+.lock{
+ position:absolute;inset:0;z-index:4;text-align:center;
+ padding-top:100px;transition:.5s
+}
+.lock.hide{transform:translateY(-110%);opacity:0;pointer-events:none}
+.date{font-size:17px;color:#ded6ff}
+.bigtime{font-size:83px;font-weight:200;letter-spacing:-5px;margin:5px}
+.lockWidget{
+ margin:30px auto;width:85%;padding:17px;text-align:left;
+ border-radius:25px;background:#ffffff17;border:1px solid #ffffff24;
+ backdrop-filter:blur(20px)
+}
+.unlock{position:absolute;bottom:40px;left:0;right:0;font-size:14px;color:#d4c7ff}
+.home{
+ position:absolute;inset:0;z-index:2;padding:65px 20px 120px;
+ opacity:0;transform:scale(1.05);transition:.5s;pointer-events:none
+}
+.home.show{opacity:1;transform:scale(1);pointer-events:auto}
+.homeDate{font-size:13px;color:#c5b9e8;margin:5px 3px 15px}
 .widget{
- margin:28px auto 0;padding:16px;width:90%;
- background:#ffffff12;border:1px solid #ffffff20;
- border-radius:24px;backdrop-filter:blur(15px)
+ padding:16px;border-radius:23px;background:#ffffff15;
+ border:1px solid #ffffff20;backdrop-filter:blur(20px)
 }
-.widget small{color:#aaa4ce}
-.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 12px;margin-top:42px}
-.app{text-align:center;font-size:12px;cursor:pointer}
-.icon{
- width:59px;height:59px;margin:0 auto 7px;border-radius:18px;
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:23px 10px;margin-top:30px}
+.app{text-align:center;font-size:11px;cursor:pointer}
+.appIcon{
+ width:59px;height:59px;border-radius:19px;margin:0 auto 7px;
  display:grid;place-items:center;font-size:28px;
- background:linear-gradient(145deg,#5141a2,#17152d);
- border:1px solid #ffffff25;box-shadow:0 7px 22px #0005
+ background:linear-gradient(145deg,#7051c8,#211638);
+ border:1px solid #ffffff30;box-shadow:0 7px 20px #0005;
+ transition:.2s
 }
+.appIcon:active{transform:scale(.85)}
 .dock{
- position:absolute;bottom:22px;left:20px;right:20px;
- height:88px;border-radius:27px;background:#ffffff19;
- border:1px solid #ffffff25;backdrop-filter:blur(20px);
- display:flex;align-items:center;justify-content:space-evenly
+ position:absolute;bottom:22px;left:18px;right:18px;height:82px;
+ border-radius:27px;background:#ffffff20;border:1px solid #ffffff28;
+ backdrop-filter:blur(25px);display:flex;align-items:center;
+ justify-content:space-evenly
 }
-.dock .icon{margin:0}
-.panel{
- position:absolute;inset:0;background:#111020f2;
- backdrop-filter:blur(25px);z-index:10;padding:65px 22px;
+.dock .appIcon{margin:0}
+.panel,.appScreen,.wallpapers{
+ position:absolute;inset:0;z-index:12;padding:65px 22px;
+ background:#111020ed;backdrop-filter:blur(30px);
  transform:translateY(110%);transition:.35s;overflow:auto
 }
-.panel.open{transform:translateY(0)}
-.panel h2{font-size:30px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{padding:22px;border-radius:20px;background:#ffffff18;font-size:17px}
-input[type=range]{width:100%;accent-color:#a88bff}
-.close{float:right;border:0;border-radius:50%;padding:10px;background:#ffffff25;color:white}
-.appscreen{
- position:absolute;inset:0;background:#101020;z-index:8;
- padding:55px 22px;display:none;overflow:auto
+.panel.open,.appScreen.open,.wallpapers.open{transform:translateY(0)}
+.close{
+ float:right;border:0;border-radius:50%;padding:10px 13px;
+ background:#ffffff20;color:white;font-size:16px
 }
-.appscreen.show{display:block}
-.appscreen textarea{width:100%;height:50vh;background:#ffffff12;color:white;border:1px solid #ffffff30;border-radius:15px;padding:12px}
-button{cursor:pointer}
+h1{font-size:29px}
+h2{font-size:24px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{
+ min-height:80px;padding:17px;border-radius:22px;
+ background:#ffffff19;border:1px solid #ffffff16;
+ font-size:16px;cursor:pointer
+}
+.tile.on{background:#6546b5}
+.tile small{display:block;color:#bbb;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.setting{
+ padding:17px;margin:10px 0;background:#ffffff13;
+ border-radius:17px;cursor:pointer
+}
+.wallChoice{
+ height:100px;border-radius:18px;margin:12px 0;
+ border:2px solid #ffffff30;cursor:pointer
+}
+button{font:inherit;cursor:pointer}
+textarea{
+ width:100%;height:45vh;padding:14px;border-radius:17px;
+ color:white;background:#ffffff12;border:1px solid #ffffff30;
+ font:16px inherit;resize:none
+}
+.back{color:#c7b4ff;cursor:pointer;margin-bottom:20px}
 </style>
 </head>
 <body>
 <div class="phone" id="phone">
- <div class="status">
-  <span id="statusTime">16:00</span>
-  <span>●●●  Wi-Fi  ▰</span>
- </div>
- <div class="island" id="island" onclick="toggleIsland()"></div>
+<div class="wallpaper" id="wallpaper"></div>
 
- <div class="lock">
-  <div class="date" id="date">Środa, 23 grudnia</div>
-  <div class="clock" id="clock">16:00</div>
- </div>
+<div class="status">
+ <span id="statusTime">19:00</span>
+ <span>●●●  Wi-Fi  ▰</span>
+</div>
 
+<div class="island" id="island" onclick="toggleIsland()">
+ <div class="islandText">♪ DARK NEON PLAYER</div>
+</div>
+
+<div class="lock" id="lock">
+ <div class="date" id="lockDate"></div>
+ <div class="bigtime" id="lockTime">19:00</div>
+ <div class="lockWidget">
+  <small>✦ DARK NEON</small>
+  <h2>Twój iPhone 4.0</h2>
+  <div>Witaj ponownie. Miłego dnia! ✨</div>
+  <p>☁️ Pogoda: demonstracja</p>
+ </div>
+ <div class="unlock">Przesuń w górę, aby odblokować ↑</div>
+</div>
+
+<div class="home" id="home">
+ <div class="homeDate" id="homeDate"></div>
  <div class="widget">
-  <small>DARK NEON • WIDGET</small>
-  <h2>Witaj ponownie 👋</h2>
-  <div>Twój telefon, Twój styl.</div>
-  <p>☁️ Pogoda: sprawdź później</p>
+  <small>✦ IPHONE 4.0</small>
+  <h2>Dark Neon</h2>
+  <div>Twój własny telefon w stylu iOS.</div>
  </div>
 
  <div class="apps">
-  <div class="app" onclick="openApp('Telefon','📞')"><div class="icon">📞</div>Telefon</div>
-  <div class="app" onclick="openApp('Wiadomości','💬')"><div class="icon">💬</div>Wiadomości</div>
-  <div class="app" onclick="openApp('Aparat','📷')"><div class="icon">📷</div>Aparat</div>
-  <div class="app" onclick="openApp('Zdjęcia','🌄')"><div class="icon">🌄</div>Zdjęcia</div>
-  <div class="app" onclick="openApp('Ustawienia','⚙️')"><div class="icon">⚙️</div>Ustawienia</div>
-  <div class="app" onclick="openApp('Notatki','📝')"><div class="icon">📝</div>Notatki</div>
-  <div class="app" onclick="openApp('Pogoda','🌤️')"><div class="icon">🌤️</div>Pogoda</div>
-  <div class="app" onclick="openApp('Muzyka','🎵')"><div class="icon">🎵</div>Muzyka</div>
+  <div class="app" onclick="openApp('Telefon','📞')"><div class="appIcon">📞</div>Telefon</div>
+  <div class="app" onclick="openApp('Wiadomości','💬')"><div class="appIcon">💬</div>Wiadomości</div>
+  <div class="app" onclick="openApp('Aparat','📷')"><div class="appIcon">📷</div>Aparat</div>
+  <div class="app" onclick="openApp('Zdjęcia','🌄')"><div class="appIcon">🌄</div>Zdjęcia</div>
+  <div class="app" onclick="openApp('Ustawienia','⚙️')"><div class="appIcon">⚙️</div>Ustawienia</div>
+  <div class="app" onclick="openApp('Notatki','📝')"><div class="appIcon">📝</div>Notatki</div>
+  <div class="app" onclick="openApp('Pogoda','🌤️')"><div class="appIcon">🌤️</div>Pogoda</div>
+  <div class="app" onclick="openApp('Muzyka','🎵')"><div class="appIcon">🎵</div>Muzyka</div>
+  <div class="app" onclick="openApp('Kalendarz','📅')"><div class="appIcon">📅</div>Kalendarz</div>
+  <div class="app" onclick="openApp('Zegar','⏰')"><div class="appIcon">⏰</div>Zegar</div>
+  <div class="app" onclick="openApp('Pliki','📁')"><div class="appIcon">📁</div>Pliki</div>
+  <div class="app" onclick="openWallpapers()"><div class="appIcon">🎨</div>Tapety</div>
  </div>
 
  <div class="dock">
-  <div class="icon" onclick="openApp('Telefon','📞')">📞</div>
-  <div class="icon" onclick="openApp('Przeglądarka','🌐')">🌐</div>
-  <div class="icon" onclick="openApp('Muzyka','🎵')">🎵</div>
-  <div class="icon" onclick="openApp('Ustawienia','⚙️')">⚙️</div>
- </div>
-
- <div class="panel" id="control">
-  <button class="close" onclick="closeControl()">✕</button>
-  <h2>Centrum sterowania</h2>
-  <div class="tiles">
-   <div class="tile" onclick="this.style.background='#5541a0'">📶 Wi-Fi<br><small>Demo</small></div>
-   <div class="tile" onclick="this.style.background='#5541a0'">ᛒ Bluetooth<br><small>Demo</small></div>
-   <div class="tile">🌙 Tryb nocny</div>
-   <div class="tile">🔦 Latarka</div>
-  </div>
-  <h3>Jasność</h3>
-  <input type="range" min="10" max="100" value="80">
-  <h3>Głośność</h3>
-  <input type="range" min="0" max="100" value="60">
- </div>
-
- <div class="appscreen" id="appscreen">
-  <button class="close" onclick="closeApp()">✕</button>
-  <h1 id="appTitle">Aplikacja</h1>
-  <div id="appContent">Witaj w Dark Neon.</div>
+  <div class="appIcon" onclick="openApp('Telefon','📞')">📞</div>
+  <div class="appIcon" onclick="openApp('Przeglądarka','🌐')">🌐</div>
+  <div class="appIcon" onclick="openApp('Muzyka','🎵')">🎵</div>
+  <div class="appIcon" onclick="openApp('Ustawienia','⚙️')">⚙️</div>
  </div>
 </div>
 
+<div class="panel" id="control">
+ <button class="close" onclick="closePanel('control')">✕</button>
+ <h1>Centrum sterowania</h1>
+ <div class="tiles">
+  <div class="tile on" onclick="this.classList.toggle('on')">📶 Wi-Fi<small>Przełącznik demo</small></div>
+  <div class="tile" onclick="this.classList.toggle('on')">ᛒ Bluetooth<small>Przełącznik demo</small></div>
+  <div class="tile" onclick="this.classList.toggle('on')">🌙 Tryb nocny</div>
+  <div class="tile" onclick="this.classList.toggle('on')">✈️ Samolot</div>
+  <div class="tile" onclick="this.classList.toggle('on')">🔦 Latarka</div>
+  <div class="tile" onclick="this.classList.toggle('on')">🔋 Oszczędzanie</div>
+ </div>
+ <h3>☀️ Jasność</h3>
+ <input type="range" min="10" max="100" value="80">
+ <h3>🔊 Głośność</h3>
+ <input type="range" min="0" max="100" value="60">
+</div>
+
+<div class="appScreen" id="appScreen">
+ <button class="close" onclick="closePanel('appScreen')">✕</button>
+ <div id="appBody"></div>
+</div>
+
+<div class="wallpapers" id="wallpapers">
+ <button class="close" onclick="closePanel('wallpapers')">✕</button>
+ <h1>Wybierz tapetę</h1>
+ <div class="wallChoice" style="background:radial-gradient(at 50% 30%,#8158d9,#100b28)" onclick="setWallpaper(0)"></div>
+ <div class="wallChoice" style="background:linear-gradient(135deg,#001c43,#087caa,#100c28)" onclick="setWallpaper(1)"></div>
+ <div class="wallChoice" style="background:linear-gradient(135deg,#36004c,#b13a94,#100c28)" onclick="setWallpaper(2)"></div>
+ <div class="wallChoice" style="background:linear-gradient(135deg,#003d36,#21a68b,#071b26)" onclick="setWallpaper(3)"></div>
+ <div class="wallChoice" style="background:linear-gradient(135deg,#252525,#777,#090909)" onclick="setWallpaper(4)"></div>
+ <p>Wybór zostanie zapamiętany.</p>
+</div>
+
+</div>
+
 <script>
+const $=id=>document.getElementById(id);
+let startY=0;
+
 function updateClock(){
  const d=new Date();
  const time=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
- document.getElementById('clock').textContent=time;
- document.getElementById('statusTime').textContent=time;
- document.getElementById('date').textContent=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+ $('lockTime').textContent=time;
+ $('statusTime').textContent=time;
+ const date=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+ $('lockDate').textContent=date;
+ $('homeDate').textContent=date;
 }
 updateClock();setInterval(updateClock,1000);
 
+function unlock(){
+ $('lock').classList.add('hide');
+ $('home').classList.add('show');
+}
+function lockPhone(){
+ $('lock').classList.remove('hide');
+ $('home').classList.remove('show');
+}
 function toggleIsland(){
- document.getElementById('island').classList.toggle('active');
+ $('island').classList.toggle('active');
 }
 function openApp(name,emoji){
- document.getElementById('appTitle').textContent=emoji+' '+name;
- const content=document.getElementById('appContent');
- content.innerHTML='';
+ const body=$('appBody');
+ body.innerHTML='';
+ const title=document.createElement('h1');
+ title.textContent=emoji+' '+name;
+ body.appendChild(title);
+
  if(name==='Notatki'){
   const area=document.createElement('textarea');
-  area.placeholder='Zapisz swoją notatkę...';
-  content.appendChild(area);
+  area.placeholder='Twoje notatki...';
+  area.value=localStorage.getItem('darkNotes')||'';
+  area.addEventListener('input',()=>localStorage.setItem('darkNotes',area.value));
+  body.appendChild(area);
+ }else if(name==='Ustawienia'){
+  const items=[
+   ['🎨 Tapety','openWallpapers()'],
+   ['🔒 Ekran blokady','lockPhone()'],
+   ['ℹ️ Informacje','about()']
+  ];
+  items.forEach(item=>{
+   const div=document.createElement('div');
+   div.className='setting';
+   div.textContent=item[0];
+   div.onclick=()=>window[item[1].split('(')[0]]();
+   body.appendChild(div);
+  });
+ }else if(name==='Kalendarz'){
+  const p=document.createElement('p');
+  p.textContent=new Date().toLocaleDateString('pl-PL',{dateStyle:'full'});
+  body.appendChild(p);
  }else{
-  content.textContent='Witaj w aplikacji '+name+'. To demonstracyjny ekran iPhone 3.0.';
+  const p=document.createElement('p');
+  p.textContent='Witaj w '+name+'. To demonstracyjna aplikacja iPhone 4.0.';
+  body.appendChild(p);
  }
- document.getElementById('appscreen').classList.add('show');
+ $('appScreen').classList.add('open');
 }
-function closeApp(){document.getElementById('appscreen').classList.remove('show')}
-function closeControl(){document.getElementById('control').classList.remove('open')}
-let startY=0;
-document.getElementById('phone').addEventListener('touchstart',e=>{startY=e.touches[0].clientY});
-document.getElementById('phone').addEventListener('touchend',e=>{
+function about(){
+ $('appBody').innerHTML='<h1>iPhone 4.0</h1><p>Dark Neon Edition</p><p>Wersja demonstracyjna interfejsu.</p>';
+}
+function closePanel(id){$(id).classList.remove('open')}
+function openWallpapers(){
+ $('appScreen').classList.remove('open');
+ $('wallpapers').classList.add('open');
+}
+const wallpapers=[
+ 'radial-gradient(ellipse at 50% 30%,#8158d9,#100b28 75%)',
+ 'linear-gradient(135deg,#001c43,#087caa,#100c28)',
+ 'linear-gradient(135deg,#36004c,#b13a94,#100c28)',
+ 'linear-gradient(135deg,#003d36,#21a68b,#071b26)',
+ 'linear-gradient(135deg,#252525,#777,#090909)'
+];
+function setWallpaper(n){
+ $('wallpaper').style.background=wallpapers[n];
+ localStorage.setItem('darkWallpaper',n);
+ closePanel('wallpapers');
+}
+const saved=localStorage.getItem('darkWallpaper');
+if(saved!==null)setWallpaper(Number(saved));
+
+$('phone').addEventListener('touchstart',e=>{
+ startY=e.touches[0].clientY;
+},{passive:true});
+$('phone').addEventListener('touchend',e=>{
  const endY=e.changedTouches[0].clientY;
- if(startY<55 && endY-startY>60)document.getElementById('control').classList.add('open');
+ const diff=endY-startY;
+ if(startY<55&&diff>65){
+  $('control').classList.add('open');
+ }else if(diff< -65&&$('lock').classList.contains('hide')===false){
+  unlock();
+ }
+},{passive:true});
+$('statusTime').parentElement.addEventListener('click',()=>{
+ $('control').classList.add('open');
 });
-document.querySelector('.status').addEventListener('click',()=>{
- document.getElementById('control').classList.add('open');
-});
+$('lock').addEventListener('click',unlock);
 </script>
 </body>
 </html>
