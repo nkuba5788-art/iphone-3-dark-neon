@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>iPhone 3.0 | Dark Neon</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:white;
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 25%,#29205b 0%,#111027 45%,#05050d 100%);
+ overflow:hidden
+}
+.phone{height:100dvh;max-width:440px;margin:auto;position:relative;overflow:hidden;padding:15px 20px}
+.status{height:28px;display:flex;justify-content:space-between;font-size:13px;font-weight:bold}
+.island{
+ position:absolute;top:10px;left:50%;transform:translateX(-50%);
+ width:118px;height:34px;background:#000;border-radius:30px;
+ border:1px solid #292735;z-index:5;transition:.3s
+}
+.island.active{width:220px;height:65px}
+.lock{text-align:center;margin-top:55px}
+.date{font-size:17px;color:#c5c0e8}
+.clock{font-size:76px;font-weight:200;letter-spacing:-4px;margin:5px}
+.widget{
+ margin:28px auto 0;padding:16px;width:90%;
+ background:#ffffff12;border:1px solid #ffffff20;
+ border-radius:24px;backdrop-filter:blur(15px)
+}
+.widget small{color:#aaa4ce}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 12px;margin-top:42px}
+.app{text-align:center;font-size:12px;cursor:pointer}
+.icon{
+ width:59px;height:59px;margin:0 auto 7px;border-radius:18px;
+ display:grid;place-items:center;font-size:28px;
+ background:linear-gradient(145deg,#5141a2,#17152d);
+ border:1px solid #ffffff25;box-shadow:0 7px 22px #0005
+}
+.dock{
+ position:absolute;bottom:22px;left:20px;right:20px;
+ height:88px;border-radius:27px;background:#ffffff19;
+ border:1px solid #ffffff25;backdrop-filter:blur(20px);
+ display:flex;align-items:center;justify-content:space-evenly
+}
+.dock .icon{margin:0}
+.panel{
+ position:absolute;inset:0;background:#111020f2;
+ backdrop-filter:blur(25px);z-index:10;padding:65px 22px;
+ transform:translateY(110%);transition:.35s;overflow:auto
+}
+.panel.open{transform:translateY(0)}
+.panel h2{font-size:30px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:22px;border-radius:20px;background:#ffffff18;font-size:17px}
+input[type=range]{width:100%;accent-color:#a88bff}
+.close{float:right;border:0;border-radius:50%;padding:10px;background:#ffffff25;color:white}
+.appscreen{
+ position:absolute;inset:0;background:#101020;z-index:8;
+ padding:55px 22px;display:none;overflow:auto
+}
+.appscreen.show{display:block}
+.appscreen textarea{width:100%;height:50vh;background:#ffffff12;color:white;border:1px solid #ffffff30;border-radius:15px;padding:12px}
+button{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+ <div class="status">
+  <span id="statusTime">16:00</span>
+  <span>●●●  Wi-Fi  ▰</span>
+ </div>
+ <div class="island" id="island" onclick="toggleIsland()"></div>
+
+ <div class="lock">
+  <div class="date" id="date">Środa, 23 grudnia</div>
+  <div class="clock" id="clock">16:00</div>
+ </div>
+
+ <div class="widget">
+  <small>DARK NEON • WIDGET</small>
+  <h2>Witaj ponownie 👋</h2>
+  <div>Twój telefon, Twój styl.</div>
+  <p>☁️ Pogoda: sprawdź później</p>
+ </div>
+
+ <div class="apps">
+  <div class="app" onclick="openApp('Telefon','📞')"><div class="icon">📞</div>Telefon</div>
+  <div class="app" onclick="openApp('Wiadomości','💬')"><div class="icon">💬</div>Wiadomości</div>
+  <div class="app" onclick="openApp('Aparat','📷')"><div class="icon">📷</div>Aparat</div>
+  <div class="app" onclick="openApp('Zdjęcia','🌄')"><div class="icon">🌄</div>Zdjęcia</div>
+  <div class="app" onclick="openApp('Ustawienia','⚙️')"><div class="icon">⚙️</div>Ustawienia</div>
+  <div class="app" onclick="openApp('Notatki','📝')"><div class="icon">📝</div>Notatki</div>
+  <div class="app" onclick="openApp('Pogoda','🌤️')"><div class="icon">🌤️</div>Pogoda</div>
+  <div class="app" onclick="openApp('Muzyka','🎵')"><div class="icon">🎵</div>Muzyka</div>
+ </div>
+
+ <div class="dock">
+  <div class="icon" onclick="openApp('Telefon','📞')">📞</div>
+  <div class="icon" onclick="openApp('Przeglądarka','🌐')">🌐</div>
+  <div class="icon" onclick="openApp('Muzyka','🎵')">🎵</div>
+  <div class="icon" onclick="openApp('Ustawienia','⚙️')">⚙️</div>
+ </div>
+
+ <div class="panel" id="control">
+  <button class="close" onclick="closeControl()">✕</button>
+  <h2>Centrum sterowania</h2>
+  <div class="tiles">
+   <div class="tile" onclick="this.style.background='#5541a0'">📶 Wi-Fi<br><small>Demo</small></div>
+   <div class="tile" onclick="this.style.background='#5541a0'">ᛒ Bluetooth<br><small>Demo</small></div>
+   <div class="tile">🌙 Tryb nocny</div>
+   <div class="tile">🔦 Latarka</div>
+  </div>
+  <h3>Jasność</h3>
+  <input type="range" min="10" max="100" value="80">
+  <h3>Głośność</h3>
+  <input type="range" min="0" max="100" value="60">
+ </div>
+
+ <div class="appscreen" id="appscreen">
+  <button class="close" onclick="closeApp()">✕</button>
+  <h1 id="appTitle">Aplikacja</h1>
+  <div id="appContent">Witaj w Dark Neon.</div>
+ </div>
+</div>
+
+<script>
+function updateClock(){
+ const d=new Date();
+ const time=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('clock').textContent=time;
+ document.getElementById('statusTime').textContent=time;
+ document.getElementById('date').textContent=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+}
+updateClock();setInterval(updateClock,1000);
+
+function toggleIsland(){
+ document.getElementById('island').classList.toggle('active');
+}
+function openApp(name,emoji){
+ document.getElementById('appTitle').textContent=emoji+' '+name;
+ const content=document.getElementById('appContent');
+ content.innerHTML='';
+ if(name==='Notatki'){
+  const area=document.createElement('textarea');
+  area.placeholder='Zapisz swoją notatkę...';
+  content.appendChild(area);
+ }else{
+  content.textContent='Witaj w aplikacji '+name+'. To demonstracyjny ekran iPhone 3.0.';
+ }
+ document.getElementById('appscreen').classList.add('show');
+}
+function closeApp(){document.getElementById('appscreen').classList.remove('show')}
+function closeControl(){document.getElementById('control').classList.remove('open')}
+let startY=0;
+document.getElementById('phone').addEventListener('touchstart',e=>{startY=e.touches[0].clientY});
+document.getElementById('phone').addEventListener('touchend',e=>{
+ const endY=e.changedTouches[0].clientY;
+ if(startY<55 && endY-startY>60)document.getElementById('control').classList.add('open');
+});
+document.querySelector('.status').addEventListener('click',()=>{
+ document.getElementById('control').classList.add('open');
+});
+</script>
+</body>
+</html>
